@@ -6,10 +6,21 @@ An Arduino Uno based pulse train generator for experiments. The code needs the
 A *pulse* is a single output pulse. A *train* is a burst of pulses. A run is a delay,
 followed by a number of trains.
 
+Run (a train starts every train cycle):
+
 ```
-delay -> [ train ] ..... [ train ] ..... [ train ]
-            |||||||||                      each train = N pulses
-            <- train cycle ->
+|-- delay --|- train 1 -|------ wait ------|- train 2 -|------ wait ------| ...
+            |<--------- train cycle ------>|
+```
+
+Train (N pulses, one every pulse cycle):
+
+```
+   ___       ___       ___
+__|   |_____|   |_____|   |__
+  |<->|
+  width
+  |<-cycle->|
 ```
 
 There are two versions. Open the folder in the Arduino IDE and upload the `.ino` (board: Arduino Uno).
