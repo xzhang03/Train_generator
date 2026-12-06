@@ -23,19 +23,27 @@ __|   |_____|   |_____|   |__
   |<-cycle->|
 ```
 
-There are two versions. Open the folder in the Arduino IDE and upload the `.ino` (board: Arduino Uno).
+There are two versions. Open the folder in the Arduino IDE and upload the `.ino` (board: Arduino Uno). Below are the default values and the allowed range, which users can change via the key pad.
+
+| Setting | `Trainbox_fullcontrol` default | min | max | `Trainbox_fullcontrol_opto_RNG` default | min | max |
+|---|---|---|---|---|---|---|
+| Pulse width | 150 ms | 50 ms | 65,535 ms | 10 ms | 10 ms | 65,535 ms |
+| Pulse cycle | 300 ms | 50 ms | 65,535 ms | 50 ms (20 Hz) | 10 ms | 65,535 ms |
+| Pulses per train | 5 | 1 | 255 | 40 (2 s) | 1 | 255 |
+| Train cycle | 60 s | 1 s | ~49 days | 120 s + random 0 to 10 s | 1 s | ~49 days |
+| Number of trains | 15 | 1 | 255 | 15 | 1 | 65,535 |
+| Train delay | 120 s | 0 s | ~49 days | 120 s + random 0 to 10 s | 0 s | ~49 days |
+| RNG window | no RNG | | | 10 s | 0 s | ~49 days |
+
+Step sizes: pulse width and pulse cycle change by 50 ms (`Trainbox_fullcontrol`) or 10 ms
+(`Trainbox_fullcontrol_opto_RNG`). Pulses per train and number of trains change by 1. Train cycle and
+train delay change by 1 s below 10 s and by 10 s above that. The RNG window changes by 1 s.
 
 | | `Trainbox_fullcontrol` | `Trainbox_fullcontrol_opto_RNG` |
 |---|---|---|
 | Pulse output | **D2** | **A5** |
 | Train-start sync (5 ms pulse) | A5 | A4 |
 | Train-long signal (high for the whole train) | A4 | not available |
-| Pulse width | 150 ms | 10 ms |
-| Pulse cycle | 300 ms | 50 ms (20 Hz) |
-| Pulses per train | 5 | 40 (2 s) |
-| Train cycle | 60 s | 120 s + random 0 to 10 s |
-| Number of trains | 15 | 15 |
-| Train delay | 120 s | 120 s + random 0 to 10 s |
 | Random jitter | no | yes, window is set in the menu |
 | Abort a run with select | only after "Train DONE" | any time |
 
@@ -98,10 +106,3 @@ For experiments that need unpredictable timing.
 | A0 | keypad | keypad |
 | D4 to D9 | LCD | LCD |
 | D13 | LED | LED |
-
-## Older versions
-
-Earlier versions are in `old/`, which is not tracked by git. The 2021 `Trainbox` version never
-worked. A bug in the start condition meant the train could not start. The 2022
-`Trainbox_fullcontrol_opto` version has full keypad control and an infinity mode, but no
-delay, no reset and no sync outputs.
